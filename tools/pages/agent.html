@@ -1,0 +1,32 @@
+      <div id="linkBanner" class="banner" hidden></div>
+
+      <div class="grid g-main">
+        <section class="card">
+          <div class="card-head"><h2><i data-lucide="git-fork"></i>Current mission</h2><span class="spacer"></span><span class="small muted" id="agMission">No active mission</span></div>
+          <div class="item"><div class="small muted">Goal</div><div id="agGoal" style="font-weight:600">--</div><div class="small muted" id="agTargets"></div></div>
+          <div class="flow" id="graph" style="gap:4px"></div>
+          <div class="grid g-3" style="gap:10px">
+            <div><h3>Active skill</h3><div id="agActive" class="item small">--</div></div>
+            <div><h3>Completed</h3><div id="agDone" class="list small"></div></div>
+            <div><h3>Pending</h3><div id="agPending" class="list small"></div></div>
+          </div>
+        </section>
+        <div class="list" style="gap:16px">
+          <section class="card"><div class="card-head"><h2><i data-lucide="git-pull-request-arrow"></i>Replanning &amp; recovery</h2></div><ul class="timeline" id="agReplan"></ul></section>
+          <section class="card"><div class="card-head"><h2><i data-lucide="circle-x"></i>Faults &amp; warnings</h2></div><ul class="timeline" id="agFailed"></ul></section>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-head"><h2><i data-lucide="history"></i>Mission history</h2><span class="spacer"></span><span class="small muted">this backend session</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Mission</th><th>Command</th><th>Targets</th><th>Environment</th><th>Steps</th><th>State</th><th>Created</th></tr></thead>
+          <tbody id="missions"></tbody></table></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2><i data-lucide="library"></i>Skill catalog</h2><span class="spacer"></span><span class="small muted" id="skNote"></span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Skill</th><th>Description</th><th>Parameters</th><th>Preconditions</th><th>Timeout</th><th>Vehicle</th><th></th></tr></thead>
+          <tbody id="skills"><tr><td colspan="7"><div class="skeleton" style="height:60px"></div></td></tr></tbody>
+        </table></div>
+      </section>

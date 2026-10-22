@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map & Navigation - Drone AI Control</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="logo-icon">
+          <i data-lucide="drone"></i>
+        </div>
+        <div>
+          <h2>Drone AI Control</h2>
+          <p>LLM Powered</p>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="dashboard.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </a>
+        <a href="command-history.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="history"></i>
+          Command History
+        </a>
+        <a href="manual-control.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="joystick"></i>
+          Manual Control
+        </a>
+        <a href="map-navigation.html" class="nav-item active" style="text-decoration: none; color: inherit;">
+          <i data-lucide="map"></i>
+          Map & Navigation
+        </a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" id="settingsToggle">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <i data-lucide="settings"></i>
+              Settings
+            </div>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="nav-submenu" id="settingsSubmenu">
+            <a href="settings-general.html" class="nav-submenu-item">General</a>
+            <a href="settings-drone.html" class="nav-submenu-item">Drone</a>
+            <a href="settings-ai-llm.html" class="nav-submenu-item">AI / LLM</a>
+            <a href="settings-safety.html" class="nav-submenu-item">Safety</a>
+            <a href="settings-communication.html" class="nav-submenu-item">Communication</a>
+            <a href="settings-display.html" class="nav-submenu-item">Display</a>
+            <a href="settings-advanced.html" class="nav-submenu-item">Advanced</a>
+          </div>
+        </div>
+        <a href="safety.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="shield-check"></i>
+          Safety
+        </a>
+        <a href="about.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="info"></i>
+          About
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="status-box">
+        <h4>Connection Status</h4>
+        <div class="status-line">
+          <span>●</span>
+          Connected
+        </div>
+        <div class="latency">
+          <span>Latency</span>
+          <strong id="latency">28 ms</strong>
+        </div>
+      </div>
+      <button class="emergency-btn">⚠ EMERGENCY STOP</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="map-topbar">
+      <div>
+        <h1>Map & Navigation</h1>
+        <p>Visualize your drone's position, explore the environment, and plan navigation routes.</p>
+      </div>
+
+      <div class="map-top-controls">
+        <div class="inline-segment" id="mapViewSwitch">
+          <span>Map View</span>
+          <button type="button" class="active">2D</button>
+          <button type="button">3D</button>
+        </div>
+
+        <div class="map-source-wrap">
+          <label for="mapSource">Map Source</label>
+          <select id="mapSource">
+            <option>Live SLAM</option>
+            <option>Stored Map</option>
+            <option>Simulation</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-status-row">
+      <div class="map-kpi wide">
+        <small>Drone Position</small>
+        <strong>X: 12.4 m&nbsp;&nbsp; Y: 8.7 m&nbsp;&nbsp; Z: 1.5 m</strong>
+      </div>
+      <div class="map-kpi"><small><i data-lucide="move-up"></i>Altitude</small><strong>1.5 m</strong></div>
+      <div class="map-kpi"><small><i data-lucide="navigation"></i>Heading</small><strong>45° NE</strong></div>
+      <div class="map-kpi"><small><i data-lucide="gauge"></i>Speed</small><strong>1.2 m/s</strong></div>
+      <div class="map-kpi"><small><i data-lucide="battery"></i>Battery</small><strong>78%</strong></div>
+      <div class="map-kpi"><small><i data-lucide="satellite"></i>Satellites</small><strong class="red">N/A (GPS Denied)</strong></div>
+    </div>
+
+    <div class="map-main-grid">
+      <section class="map-canvas-card">
+        <div class="map-grid-bg">
+          <div class="map-slam-shape"></div>
+          <div class="map-obstacle obs-1"></div>
+          <div class="map-obstacle obs-2"></div>
+          <div class="map-obstacle obs-3"></div>
+
+          <div class="map-path-line"></div>
+          <div class="drone-marker"><i data-lucide="navigation-2"></i></div>
+          <div class="home-marker"><i data-lucide="home"></i></div>
+
+          <div class="map-toolbar">
+            <button type="button"><i data-lucide="mouse-pointer-2"></i></button>
+            <button type="button"><i data-lucide="map-pin"></i></button>
+            <button type="button"><i data-lucide="search"></i></button>
+            <button type="button"><i data-lucide="trash-2"></i></button>
+          </div>
+
+          <div class="map-zoom">
+            <button type="button" id="zoomIn">+</button>
+            <button type="button" id="zoomOut">-</button>
+            <span>5 m</span>
+          </div>
+
+          <div class="map-legend">
+            <div><span class="dot blue"></span>Drone</div>
+            <div><span class="dot green"></span>Home Point</div>
+            <div><span class="dot dotted"></span>Planned Path</div>
+            <div><span class="dot gray"></span>Obstacle</div>
+            <div><span class="dot pale"></span>Explored Area</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="map-side-panel">
+        <section class="map-panel-card">
+          <h3>Navigation Tools</h3>
+          <button type="button" class="tool-btn"><i data-lucide="map-pin"></i>Set Waypoint</button>
+          <button type="button" class="tool-btn"><i data-lucide="workflow"></i>Draw Path</button>
+          <button type="button" class="tool-btn danger"><i data-lucide="trash-2"></i>Clear Path</button>
+          <button type="button" class="start-nav-btn"><i data-lucide="play"></i>Start Navigation</button>
+        </section>
+
+        <section class="map-panel-card">
+          <div class="panel-title-row">
+            <h3>Saved Maps</h3>
+            <a href="#">View All</a>
+          </div>
+
+          <div class="saved-map-item">
+            <strong>Map_2024_05_20_01</strong>
+            <small>Today, 11:30 AM</small>
+            <button type="button"><i data-lucide="ellipsis-vertical"></i></button>
+          </div>
+          <div class="saved-map-item">
+            <strong>Map_2024_05_19_02</strong>
+            <small>Yesterday, 04:15 PM</small>
+            <button type="button"><i data-lucide="ellipsis-vertical"></i></button>
+          </div>
+          <div class="saved-map-item">
+            <strong>Map_2024_05_18_01</strong>
+            <small>May 18, 10:20 AM</small>
+            <button type="button"><i data-lucide="ellipsis-vertical"></i></button>
+          </div>
+
+          <button type="button" class="save-map-btn"><i data-lucide="save"></i>Save Current Map</button>
+        </section>
+      </aside>
+    </div>
+
+    <div class="map-bottom-grid">
+      <section class="map-table-card">
+        <div class="panel-title-row">
+          <h3>Waypoints</h3>
+          <a href="#">Clear All</a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>X (m)</th>
+              <th>Y (m)</th>
+              <th>Z (m)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>5.2</td><td>3.1</td><td>1.5</td><td><i data-lucide="trash-2"></i></td></tr>
+            <tr><td>2</td><td>8.3</td><td>6.7</td><td>1.5</td><td><i data-lucide="trash-2"></i></td></tr>
+            <tr><td>3</td><td>12.5</td><td>9.4</td><td>1.5</td><td><i data-lucide="trash-2"></i></td></tr>
+            <tr><td>4</td><td>15.0</td><td>12.0</td><td>1.5</td><td><i data-lucide="trash-2"></i></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="map-log-card">
+        <div class="panel-title-row">
+          <h3>Navigation Log</h3>
+          <a href="#">View Full Log</a>
+        </div>
+
+        <ul>
+          <li><span class="log-dot green"></span><time>11:45:32 AM</time><p>Waypoint 3 reached</p><small>(12.5, 9.4, 1.5)</small></li>
+          <li><span class="log-dot green"></span><time>11:44:18 AM</time><p>Waypoint 2 reached</p><small>(8.3, 6.7, 1.5)</small></li>
+          <li><span class="log-dot orange"></span><time>11:42:05 AM</time><p>Moving to Waypoint 3</p><small>(12.5, 9.4, 1.5)</small></li>
+          <li><span class="log-dot blue"></span><time>11:41:10 AM</time><p>Navigation started</p><small>(5.2, 3.1, 1.5)</small></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="scripts/app-core.js"></script><script src="scripts/map-navigation.js"></script>
+</body>
+</html>

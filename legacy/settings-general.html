@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Settings - Drone AI Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="logo-icon"><i data-lucide="drone"></i></div>
+        <div><h2>Drone AI Control</h2><p>LLM Powered</p></div>
+      </div>
+      <div class="nav-links">
+        <a href="dashboard.html" class="nav-item" style="text-decoration:none;color:inherit;"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <a href="command-history.html" class="nav-item" style="text-decoration:none;color:inherit;"><i data-lucide="history"></i>Command History</a>
+        <a href="manual-control.html" class="nav-item" style="text-decoration:none;color:inherit;"><i data-lucide="joystick"></i>Manual Control</a>
+        <a href="map-navigation.html" class="nav-item" style="text-decoration:none;color:inherit;"><i data-lucide="map"></i>Map & Navigation</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle active open" id="settingsToggle"><div style="display:flex;align-items:center;gap:14px;"><i data-lucide="settings"></i>Settings</div><span class="chevron">▼</span></button>
+          <div class="nav-submenu open" id="settingsSubmenu">
+            <a href="settings-general.html" class="nav-submenu-item active">General</a>
+            <a href="settings-drone.html" class="nav-submenu-item">Drone</a>
+            <a href="settings-ai-llm.html" class="nav-submenu-item">AI / LLM</a>
+            <a href="settings-safety.html" class="nav-submenu-item">Safety</a>
+            <a href="settings-communication.html" class="nav-submenu-item">Communication</a>
+            <a href="settings-display.html" class="nav-submenu-item">Display</a>
+            <a href="settings-advanced.html" class="nav-submenu-item">Advanced</a>
+          </div>
+        </div>
+        <a href="safety.html" class="nav-item" style="text-decoration:none;color:inherit;"><i data-lucide="shield-check"></i>Safety</a>
+        <a href="about.html" class="nav-item" style="text-decoration:none;color:inherit;"><i data-lucide="info"></i>About</a>
+      </div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="status-box"><h4>Connection Status</h4><div class="status-line"><span>●</span>Connected</div><div class="latency"><span>Latency</span><strong id="latency">28 ms</strong></div></div>
+      <button class="emergency-btn">⚠ EMERGENCY STOP</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><h1>General Settings</h1><p>Configure your drone, system preferences, and safety parameters.</p></div>
+      <div class="topbar-icons"><button class="icon-btn" id="restoreDefaults" style="border:none;background:none;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;"><i data-lucide="rotate-ccw" style="width:18px;height:18px;"></i>Restore Defaults</button></div>
+    </div>
+    <div class="settings-section">
+      <div class="card">
+        <h4 style="margin-bottom:16px;">General Settings</h4>
+        <div class="settings-group"><label>Unit System</label><select><option>Metric (m, m/s, °C)</option><option>Imperial (ft, mph, °F)</option></select></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Language</label><select><option>English</option><option>Spanish</option><option>French</option><option>German</option></select></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Time Zone</label><select><option>(UTC+05:30) Asia/Kolkata</option><option>(UTC+00:00) UTC</option><option>(UTC-05:00) US/Eastern</option></select></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Theme</label><div style="display:flex;gap:8px;margin-top:8px;"><button class="btn-secondary" style="background:var(--primary);color:white;border:1px solid var(--primary);"><i data-lucide="sun" style="width:16px;height:16px;display:inline;margin-right:4px;"></i>Light</button><button class="btn-secondary"><i data-lucide="moon" style="width:16px;height:16px;display:inline;margin-right:4px;"></i>Dark</button><button class="btn-secondary"><i data-lucide="monitor" style="width:16px;height:16px;display:inline;margin-right:4px;"></i>System</button></div></div>
+      </div>
+      <div class="card">
+        <h4 style="margin-bottom:16px;">Drone Preferences</h4>
+        <div class="settings-group"><label>Max Altitude</label><div class="settings-slider"><input type="range" min="1" max="150" value="120" class="slider"><span class="value">120 m</span></div></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Max Speed</label><div class="settings-slider"><input type="range" min="1" max="30" value="15" class="slider"><span class="value">15 m/s</span></div></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Acceleration</label><div class="settings-slider"><input type="range" min="0.1" max="5" value="2.0" step="0.1" class="slider"><span class="value">2.0 m/s²</span></div></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Default Takeoff Altitude</label><div class="settings-slider"><input type="range" min="0.5" max="50" value="1.5" step="0.1" class="slider"><span class="value">1.5 m</span></div></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Return Home Altitude</label><div class="settings-slider"><input type="range" min="5" max="100" value="10" class="slider"><span class="value">10 m</span></div></div>
+      </div>
+      <div class="card">
+        <h4 style="margin-bottom:16px;">Flight Behavior</h4>
+        <div class="settings-group"><label>Auto Stabilization</label><div class="toggle-switch"><input type="checkbox" id="autoStab" checked><label for="autoStab" class="toggle"></label><span>Keep drone stable in all flight modes</span></div></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Obstacle Avoidance</label><div class="toggle-switch"><input type="checkbox" id="obstacleAvoid" checked><label for="obstacleAvoid" class="toggle"></label><span>Automatically avoid detected obstacles</span></div></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Auto Return on Signal Loss</label><div class="toggle-switch"><input type="checkbox" id="autoReturn" checked><label for="autoReturn" class="toggle"></label><span>Return to home point if connection is lost</span></div></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Low Battery Return</label><div class="toggle-switch"><input type="checkbox" id="lowBattReturn" checked><label for="lowBattReturn" class="toggle"></label><span>Return to home when battery is low</span></div></div>
+        <div class="settings-group" style="margin-top:16px;"><label>Landing Protection</label><div class="toggle-switch"><input type="checkbox" id="landingProt"><label for="landingProt" class="toggle"></label><span>Detect safe landing area before landing</span></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);">
+      <button class="btn-primary"><i data-lucide="save" style="width:16px;height:16px;display:inline;margin-right:6px;"></i>Save Settings</button>
+      <button class="btn-secondary">Cancel</button>
+    </div>
+  </main>
+</div>
+<script src="scripts/app-core.js"></script><script src="scripts/settings.js"></script>
+</body>
+</html>

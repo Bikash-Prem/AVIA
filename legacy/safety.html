@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety - Drone AI Control</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="logo-icon">
+          <i data-lucide="drone"></i>
+        </div>
+        <div>
+          <h2>Drone AI Control</h2>
+          <p>LLM Powered</p>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="dashboard.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </a>
+        <a href="command-history.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="history"></i>
+          Command History
+        </a>
+        <a href="manual-control.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="joystick"></i>
+          Manual Control
+        </a>
+        <a href="map-navigation.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="map"></i>
+          Map & Navigation
+        </a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" id="settingsToggle">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <i data-lucide="settings"></i>
+              Settings
+            </div>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="nav-submenu" id="settingsSubmenu">
+            <a href="settings-general.html" class="nav-submenu-item">General</a>
+            <a href="settings-drone.html" class="nav-submenu-item">Drone</a>
+            <a href="settings-ai-llm.html" class="nav-submenu-item">AI / LLM</a>
+            <a href="settings-safety.html" class="nav-submenu-item">Safety</a>
+            <a href="settings-communication.html" class="nav-submenu-item">Communication</a>
+            <a href="settings-display.html" class="nav-submenu-item">Display</a>
+            <a href="settings-advanced.html" class="nav-submenu-item">Advanced</a>
+          </div>
+        </div>
+        <a href="safety.html" class="nav-item active" style="text-decoration: none; color: inherit;">
+          <i data-lucide="shield-check"></i>
+          Safety
+        </a>
+        <a href="about.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="info"></i>
+          About
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="status-box">
+        <h4>Connection Status</h4>
+        <div class="status-line">
+          <span>●</span>
+          Connected
+        </div>
+        <div class="latency">
+          <span>Latency</span>
+          <strong id="latency">28 ms</strong>
+        </div>
+      </div>
+      <button class="emergency-btn">⚠ EMERGENCY STOP</button>
+    </div>
+  </aside>
+
+  <main class="main safety-main">
+    <div class="safety-topbar">
+      <div>
+        <h1>Safety</h1>
+        <p>Monitor safety systems, configure policies, and manage compliance for secure drone operations.</p>
+      </div>
+      <button class="export-btn" type="button"><i data-lucide="download"></i>Export Report</button>
+    </div>
+
+    <div class="safety-tabs">
+      <button class="safety-tab active" type="button">Overview</button>
+      <button class="safety-tab" type="button">Policies</button>
+      <button class="safety-tab active-focus" type="button">Protocols</button>
+      <button class="safety-tab" type="button">No-Fly Zones</button>
+      <button class="safety-tab" type="button">Alerts</button>
+      <button class="safety-tab" type="button">Checks</button>
+    </div>
+
+    <div class="safety-kpi-row">
+      <div class="safety-kpi"><small>Overall Safety Status</small><strong class="green">Safe</strong><p>All systems operational</p></div>
+      <div class="safety-kpi"><small>Active Alerts</small><strong class="orange">2</strong><p>Requires attention</p></div>
+      <div class="safety-kpi"><small>Pre-Flight Checks</small><strong class="blue">5 / 5</strong><p>Completed</p></div>
+      <div class="safety-kpi"><small>Return to Home</small><strong class="purple">Ready</strong><p>RTH systems OK</p></div>
+      <div class="safety-kpi"><small>Weather Status</small><strong class="teal">Good</strong><p>12°C, Light Wind</p></div>
+      <div class="safety-kpi"><small>Battery Safety</small><strong>78%</strong><p>Within safe limits</p></div>
+    </div>
+
+    <div class="safety-grid">
+      <section class="safety-card">
+        <div class="panel-title-row">
+          <h3>Safety Systems</h3>
+        </div>
+        <div class="safety-list">
+          <div class="safety-list-row"><span><i data-lucide="shield"></i>Geofence Protection</span><em>Enabled</em><strong class="green">Active</strong></div>
+          <div class="safety-list-row"><span><i data-lucide="scan-eye"></i>Obstacle Avoidance</span><em>Enabled</em><strong class="green">Active</strong></div>
+          <div class="safety-list-row"><span><i data-lucide="battery-warning"></i>Low Battery Protection</span><em>Enabled</em><strong class="green">Active</strong></div>
+          <div class="safety-list-row"><span><i data-lucide="home"></i>Automatic RTH</span><em>Enabled</em><strong class="muted">Standby</strong></div>
+          <div class="safety-list-row"><span><i data-lucide="wifi-off"></i>Signal Loss Protection</span><em>Enabled</em><strong class="muted">Standby</strong></div>
+          <div class="safety-list-row"><span><i data-lucide="triangle-alert"></i>Emergency Stop</span><em>Enabled</em><strong class="green">Ready</strong></div>
+        </div>
+        <button class="outline-btn" type="button"><i data-lucide="settings-2"></i>Configure Systems</button>
+      </section>
+
+      <section class="safety-card">
+        <div class="panel-title-row">
+          <h3>Drone Safety Policies</h3>
+        </div>
+        <p class="card-subtitle">Active policies and compliance rules.</p>
+        <div class="policy-list">
+          <div class="policy-row"><span>Maximum Altitude Limit</span><strong>120 m AGL</strong><em class="green">Compliant</em></div>
+          <div class="policy-row"><span>Maximum Distance Limit</span><strong>2000 m</strong><em class="green">Compliant</em></div>
+          <div class="policy-row"><span>No-Fly Zone Compliance</span><strong>Enabled</strong><em class="green">Compliant</em></div>
+          <div class="policy-row"><span>Night Operation Policy</span><strong>Restricted</strong><em class="green">Compliant</em></div>
+          <div class="policy-row"><span>Payload Limit</span><strong>2.5 kg</strong><em class="green">Compliant</em></div>
+        </div>
+        <button class="outline-btn" type="button"><i data-lucide="shield"></i>Manage Policies</button>
+      </section>
+
+      <section class="safety-card">
+        <div class="panel-title-row">
+          <h3>Pre-Flight Checklist</h3>
+        </div>
+        <p class="card-subtitle">Ensure all safety checks are completed.</p>
+        <div class="checklist-list">
+          <div class="check-row"><i data-lucide="check-circle-2"></i><span>Drone Hardware Check</span><strong>Passed</strong></div>
+          <div class="check-row"><i data-lucide="check-circle-2"></i><span>Battery Health Check</span><strong>Passed</strong></div>
+          <div class="check-row"><i data-lucide="check-circle-2"></i><span>Sensor Calibration Check</span><strong>Passed</strong></div>
+          <div class="check-row"><i data-lucide="check-circle-2"></i><span>Propeller & Motor Check</span><strong>Passed</strong></div>
+          <div class="check-row"><i data-lucide="check-circle-2"></i><span>Firmware Version Check</span><strong>Passed</strong></div>
+        </div>
+        <button class="outline-btn" type="button"><i data-lucide="refresh-cw"></i>Run Checklist Again</button>
+      </section>
+
+      <section class="safety-card alerts-card">
+        <div class="panel-title-row">
+          <h3>Active Alerts</h3>
+        </div>
+        <div class="alert-list">
+          <div class="alert-row"><span class="alert-dot orange"></span><div><strong>High Wind Warning</strong><p>Wind speed exceeds safe threshold (12 m/s)</p></div><small>12 m/s</small><strong class="orange">Medium</strong><em>2 ago</em></div>
+          <div class="alert-row"><span class="alert-dot orange"></span><div><strong>Battery Low</strong><p>Battery level below recommended threshold</p></div><small>78%</small><strong class="orange">Medium</strong><em>5 ago</em></div>
+        </div>
+        <button class="outline-btn" type="button"><i data-lucide="bell"></i>View All Alerts</button>
+      </section>
+
+      <section class="safety-card">
+        <div class="panel-title-row">
+          <h3>No-Fly Zones</h3>
+        </div>
+        <p class="card-subtitle">3 active zones in your area.</p>
+        <div class="zone-list">
+          <div class="zone-row"><span>Airport Zone (5 km)</span><strong class="red">Active</strong></div>
+          <div class="zone-row"><span>Military Base Zone (10 km)</span><strong class="red">Active</strong></div>
+          <div class="zone-row"><span>City Center Zone (3 km)</span><strong class="red">Active</strong></div>
+        </div>
+        <button class="outline-btn" type="button"><i data-lucide="map"></i>View Map</button>
+      </section>
+
+      <section class="safety-card protocols-card">
+        <div class="panel-title-row">
+          <h3>Incident & Response Protocols</h3>
+        </div>
+        <p class="card-subtitle">Follow standard procedures in critical situations.</p>
+        <div class="protocol-list">
+          <button class="protocol-item" type="button"><span><i data-lucide="radio"></i>Lost Signal Procedure</span><i data-lucide="chevron-right"></i></button>
+          <button class="protocol-item" type="button"><span><i data-lucide="battery-low"></i>Low Battery Procedure</span><i data-lucide="chevron-right"></i></button>
+          <button class="protocol-item" type="button"><span><i data-lucide="route"></i>Flyaway Procedure</span><i data-lucide="chevron-right"></i></button>
+          <button class="protocol-item" type="button"><span><i data-lucide="triangle-alert"></i>Emergency Landing Procedure</span><i data-lucide="chevron-right"></i></button>
+          <button class="protocol-item" type="button"><span><i data-lucide="clipboard-list"></i>Post-Incident Reporting</span><i data-lucide="chevron-right"></i></button>
+        </div>
+        <button class="outline-btn" type="button"><i data-lucide="file-text"></i>View All Protocols</button>
+      </section>
+
+      <section class="safety-card guidelines-card">
+        <div class="panel-title-row">
+          <h3>Operational Guidelines</h3>
+        </div>
+        <p class="card-subtitle">Key safety rules and best practices.</p>
+        <div class="guidelines-list">
+          <div class="guideline-item"><i data-lucide="eye"></i><span>Always maintain visual line of sight (VLOS) with the drone.</span></div>
+          <div class="guideline-item"><i data-lucide="ban"></i><span>Do not fly in restricted or no-fly zones.</span></div>
+          <div class="guideline-item"><i data-lucide="battery-full"></i><span>Ensure battery is above 30% before takeoff.</span></div>
+          <div class="guideline-item"><i data-lucide="cloud-drizzle"></i><span>Avoid flying in adverse weather conditions.</span></div>
+          <div class="guideline-item"><i data-lucide="users"></i><span>Keep a safe distance from people, animals, and property.</span></div>
+          <div class="guideline-item"><i data-lucide="scale"></i><span>Follow all local laws and regulations.</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="scripts/app-core.js"></script><script src="scripts/safety.js"></script>
+</body>
+</html>

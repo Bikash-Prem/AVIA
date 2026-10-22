@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Control - Drone AI Control</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="logo-icon">
+          <i data-lucide="drone"></i>
+        </div>
+        <div>
+          <h2>Drone AI Control</h2>
+          <p>LLM Powered</p>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="dashboard.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </a>
+        <a href="command-history.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="history"></i>
+          Command History
+        </a>
+        <a href="manual-control.html" class="nav-item active" style="text-decoration: none; color: inherit;">
+          <i data-lucide="joystick"></i>
+          Manual Control
+        </a>
+        <a href="map-navigation.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="map"></i>
+          Map & Navigation
+        </a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" id="settingsToggle">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <i data-lucide="settings"></i>
+              Settings
+            </div>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="nav-submenu" id="settingsSubmenu">
+            <a href="settings-general.html" class="nav-submenu-item">General</a>
+            <a href="settings-drone.html" class="nav-submenu-item">Drone</a>
+            <a href="settings-ai-llm.html" class="nav-submenu-item">AI / LLM</a>
+            <a href="settings-safety.html" class="nav-submenu-item">Safety</a>
+            <a href="settings-communication.html" class="nav-submenu-item">Communication</a>
+            <a href="settings-display.html" class="nav-submenu-item">Display</a>
+            <a href="settings-advanced.html" class="nav-submenu-item">Advanced</a>
+          </div>
+        </div>
+        <a href="safety.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="shield-check"></i>
+          Safety
+        </a>
+        <a href="about.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="info"></i>
+          About
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="status-box">
+        <h4>Connection Status</h4>
+        <div class="status-line">
+          <span>●</span>
+          Connected
+        </div>
+        <div class="latency">
+          <span>Latency</span>
+          <strong id="latency">28 ms</strong>
+        </div>
+      </div>
+      <button class="emergency-btn">⚠ EMERGENCY STOP</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="manual-topbar">
+      <div>
+        <h1>Manual Control</h1>
+        <p>Fly your drone manually using the controls below.</p>
+      </div>
+
+      <div class="mode-switch-wrap">
+        <span>Control Mode</span>
+        <div class="mode-switch" id="controlModeSwitch">
+          <button class="mode-btn active" type="button">Manual</button>
+          <button class="mode-btn" type="button">Assisted</button>
+          <button class="mode-btn" type="button">LLM</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="manual-grid">
+      <section class="manual-card flight-card">
+        <div class="manual-card-header">
+          <h3>Flight Controls</h3>
+          <button type="button" class="icon-help" aria-label="Flight control help"><i data-lucide="circle-help"></i></button>
+        </div>
+
+        <div class="flight-control-layout">
+          <div class="stick-wrap">
+            <button class="ring-arrow ring-up" type="button"><i data-lucide="chevron-up"></i></button>
+            <button class="ring-arrow ring-left" type="button"><i data-lucide="chevron-left"></i></button>
+            <button class="stick-center" type="button" aria-label="Control stick"></button>
+            <button class="ring-arrow ring-right" type="button"><i data-lucide="chevron-right"></i></button>
+            <button class="ring-arrow ring-down" type="button"><i data-lucide="chevron-down"></i></button>
+          </div>
+
+          <div class="vertical-controls">
+            <div class="v-control">
+              <h5>Up / Down</h5>
+              <button type="button" class="mini-icon"><i data-lucide="chevron-up"></i></button>
+              <div class="v-slider"><span class="v-thumb" id="upDownThumb"></span></div>
+              <button type="button" class="mini-icon"><i data-lucide="chevron-down"></i></button>
+            </div>
+            <div class="v-control">
+              <h5>Rotate</h5>
+              <button type="button" class="mini-icon"><i data-lucide="rotate-cw"></i></button>
+              <div class="v-slider"><span class="v-thumb" id="rotateThumb"></span></div>
+              <button type="button" class="mini-icon"><i data-lucide="rotate-ccw"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="speed-control-row">
+          <span>Speed</span>
+          <input id="manualSpeedSlider" type="range" min="0" max="100" value="50" />
+          <strong id="manualSpeedValue">50%</strong>
+        </div>
+      </section>
+
+      <section class="manual-card quick-card">
+        <h3>Quick Actions</h3>
+
+        <div class="manual-quick-grid">
+          <button type="button" class="manual-quick-btn"><i data-lucide="arrow-up"></i>Take Off</button>
+          <button type="button" class="manual-quick-btn"><i data-lucide="arrow-down"></i>Land</button>
+          <button type="button" class="manual-quick-btn"><i data-lucide="pause-circle"></i>Hover</button>
+          <button type="button" class="manual-quick-btn"><i data-lucide="locate-fixed"></i>Return Home</button>
+        </div>
+
+        <button type="button" class="disarm-btn"><i data-lucide="lock"></i>Disarm Motors</button>
+      </section>
+
+      <section class="manual-card telemetry-card">
+        <h3>Telemetry</h3>
+
+        <div class="manual-telemetry-grid">
+          <div class="metric-box"><span><i data-lucide="move-up"></i>Altitude</span><strong>1.5 m</strong></div>
+          <div class="metric-box"><span><i data-lucide="house"></i>Distance</span><strong>3.6 m</strong></div>
+          <div class="metric-box"><span><i data-lucide="gauge"></i>Speed</span><strong>1.2 m/s</strong></div>
+          <div class="metric-box"><span><i data-lucide="compass"></i>Heading</span><strong>45° NE</strong></div>
+          <div class="metric-box"><span><i data-lucide="battery"></i>Battery</span><strong>78%</strong></div>
+          <div class="metric-box"><span><i data-lucide="signal"></i>Signal</span><strong class="green">Strong</strong></div>
+        </div>
+      </section>
+
+      <section class="manual-card movement-card">
+        <h3>Movement Controls</h3>
+
+        <div class="movement-grid">
+          <button type="button"><i data-lucide="arrow-up"></i>Forward</button>
+          <button type="button"><i data-lucide="arrow-up"></i>Ascend</button>
+          <button type="button"><i data-lucide="arrow-left"></i>Left</button>
+          <button type="button"><i data-lucide="arrow-right"></i>Right</button>
+          <button type="button"><i data-lucide="arrow-down"></i>Backward</button>
+          <button type="button"><i data-lucide="arrow-down"></i>Descend</button>
+        </div>
+
+        <div class="preset-wrap">
+          <span>Speed Preset</span>
+          <div class="preset-buttons" id="presetButtons">
+            <button type="button">25%</button>
+            <button type="button" class="active">50%</button>
+            <button type="button">75%</button>
+            <button type="button">100%</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="manual-card drone-status-card">
+      <h3>Drone Status</h3>
+      <div class="drone-status-grid">
+        <div><span>Mode</span><strong class="blue">Manual</strong></div>
+        <div><span>GPS</span><strong class="red">Denied</strong></div>
+        <div><span>Armed</span><strong class="green">Yes</strong></div>
+        <div><span>Flight Time</span><strong>00:05:32</strong></div>
+        <div><span>Last Update</span><strong>12:45:32 PM</strong></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="scripts/app-core.js"></script><script src="scripts/manual-control.js"></script>
+</body>
+</html>

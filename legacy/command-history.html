@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command History - Drone AI Control</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="logo-icon">
+          <i data-lucide="drone"></i>
+        </div>
+        <div>
+          <h2>Drone AI Control</h2>
+          <p>LLM Powered</p>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="dashboard.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </a>
+        <a href="command-history.html" class="nav-item active" style="text-decoration: none; color: inherit;">
+          <i data-lucide="history"></i>
+          Command History
+        </a>
+        <a href="manual-control.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="joystick"></i>
+          Manual Control
+        </a>
+        <a href="map-navigation.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="map"></i>
+          Map & Navigation
+        </a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" id="settingsToggle">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <i data-lucide="settings"></i>
+              Settings
+            </div>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="nav-submenu" id="settingsSubmenu">
+            <a href="settings-general.html" class="nav-submenu-item">General</a>
+            <a href="settings-drone.html" class="nav-submenu-item">Drone</a>
+            <a href="settings-ai-llm.html" class="nav-submenu-item">AI / LLM</a>
+            <a href="settings-safety.html" class="nav-submenu-item">Safety</a>
+            <a href="settings-communication.html" class="nav-submenu-item">Communication</a>
+            <a href="settings-display.html" class="nav-submenu-item">Display</a>
+            <a href="settings-advanced.html" class="nav-submenu-item">Advanced</a>
+          </div>
+        </div>
+        <a href="safety.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="shield-check"></i>
+          Safety
+        </a>
+        <a href="about.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="info"></i>
+          About
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="status-box">
+        <h4>Connection Status</h4>
+        <div class="status-line">
+          <span>●</span>
+          Connected
+        </div>
+        <div class="latency">
+          <span>Latency</span>
+          <strong id="latency">28 ms</strong>
+        </div>
+      </div>
+      <button class="emergency-btn">⚠ EMERGENCY STOP</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="history-topbar">
+      <div>
+        <h1>Command History</h1>
+        <p>View all commands sent to your drone and their execution status.</p>
+      </div>
+      <div class="history-filters">
+        <label for="statusFilter">Filter:</label>
+        <select id="statusFilter" class="history-select">
+          <option>All</option>
+          <option>Completed</option>
+          <option>In Progress</option>
+          <option>Failed</option>
+        </select>
+
+        <label for="dateFilter">Date:</label>
+        <button id="dateFilter" class="history-date-btn" type="button">
+          <span>All Time</span>
+          <i data-lucide="calendar"></i>
+        </button>
+      </div>
+    </div>
+
+    <section class="history-card">
+      <div class="history-table-head">
+        <span>Time</span>
+        <span>Command</span>
+        <span>Status</span>
+        <span>Execution Time</span>
+        <span>Details</span>
+      </div>
+
+      <div class="history-row" data-status="Completed">
+        <div class="history-time">May 20, 2024<br>12:45 PM</div>
+        <div class="history-command">
+          <strong>Make a circle of radius 2 meters</strong>
+          <small>LLM AUTO</small>
+        </div>
+        <div><span class="status-pill completed"><i data-lucide="check-circle-2"></i>Completed</span></div>
+        <div class="history-exec">24.6 sec</div>
+        <div class="history-detail-action">
+          <button class="view-btn" type="button">View</button>
+          <button class="chevron-btn" type="button" aria-label="Expand details"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="history-row" data-status="Completed">
+        <div class="history-time">May 20, 2024<br>12:35 PM</div>
+        <div class="history-command">
+          <strong>Move forward 3 meters</strong>
+          <small>LLM AUTO</small>
+        </div>
+        <div><span class="status-pill completed"><i data-lucide="check-circle-2"></i>Completed</span></div>
+        <div class="history-exec">8.2 sec</div>
+        <div class="history-detail-action">
+          <button class="view-btn" type="button">View</button>
+          <button class="chevron-btn" type="button" aria-label="Expand details"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="history-row" data-status="Completed">
+        <div class="history-time">May 20, 2024<br>12:28 PM</div>
+        <div class="history-command">
+          <strong>Ascend to 1.5 meters</strong>
+          <small>LLM AUTO</small>
+        </div>
+        <div><span class="status-pill completed"><i data-lucide="check-circle-2"></i>Completed</span></div>
+        <div class="history-exec">6.1 sec</div>
+        <div class="history-detail-action">
+          <button class="view-btn" type="button">View</button>
+          <button class="chevron-btn" type="button" aria-label="Expand details"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="history-row" data-status="In Progress">
+        <div class="history-time">May 20, 2024<br>12:20 PM</div>
+        <div class="history-command">
+          <strong>Rotate 360 degrees</strong>
+          <small>LLM AUTO</small>
+        </div>
+        <div><span class="status-pill progress"><i data-lucide="clock-3"></i>In Progress</span></div>
+        <div class="history-exec">--</div>
+        <div class="history-detail-action">
+          <button class="view-btn" type="button">View</button>
+          <button class="chevron-btn" type="button" aria-label="Expand details"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="history-row" data-status="Failed">
+        <div class="history-time">May 20, 2024<br>12:10 PM</div>
+        <div class="history-command">
+          <strong>Go to point (2, 3)</strong>
+          <small>LLM AUTO</small>
+        </div>
+        <div><span class="status-pill failed"><i data-lucide="x-circle"></i>Failed</span></div>
+        <div class="history-exec">--</div>
+        <div class="history-detail-action">
+          <button class="view-btn" type="button">View</button>
+          <button class="chevron-btn" type="button" aria-label="Expand details"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="history-row" data-status="Completed">
+        <div class="history-time">May 20, 2024<br>12:05 PM</div>
+        <div class="history-command">
+          <strong>Take off</strong>
+          <small>LLM AUTO</small>
+        </div>
+        <div><span class="status-pill completed"><i data-lucide="check-circle-2"></i>Completed</span></div>
+        <div class="history-exec">5.4 sec</div>
+        <div class="history-detail-action">
+          <button class="view-btn" type="button">View</button>
+          <button class="chevron-btn" type="button" aria-label="Expand details"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="history-row" data-status="Completed">
+        <div class="history-time">May 20, 2024<br>11:58 AM</div>
+        <div class="history-command">
+          <strong>Land</strong>
+          <small>LLM AUTO</small>
+        </div>
+        <div><span class="status-pill completed"><i data-lucide="check-circle-2"></i>Completed</span></div>
+        <div class="history-exec">4.8 sec</div>
+        <div class="history-detail-action">
+          <button class="view-btn" type="button">View</button>
+          <button class="chevron-btn" type="button" aria-label="Expand details"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="history-footer">
+        <span id="historyCount">Showing 1 to 7 of 7 entries</span>
+        <div class="history-pagination">
+          <button type="button" class="page-btn disabled"><i data-lucide="chevron-left"></i></button>
+          <button type="button" class="page-btn active">1</button>
+          <button type="button" class="page-btn"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-detail-card">
+      <div>
+        <h3>Command Details</h3>
+        <p id="commandDetailsText">Select a command from the list to view its details.</p>
+      </div>
+      <button class="detail-icon-btn" type="button" aria-label="Command detail icon">
+        <i data-lucide="clipboard-list"></i>
+      </button>
+    </section>
+  </main>
+</div>
+
+<script src="scripts/app-core.js"></script><script src="scripts/command-history.js"></script>
+</body>
+</html>

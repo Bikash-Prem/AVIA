@@ -1,0 +1,27 @@
+      <section class="card">
+        <div class="toolbar" id="filters">
+          <label class="field" style="flex:2;min-width:180px">Search<input type="search" id="fQ" placeholder="text in message"></label>
+          <label class="field">Mission ID<select id="fMission"><option value="">All missions</option></select></label>
+          <label class="field">Category<select id="fCat"><option value="">All</option></select></label>
+          <label class="field">Min severity<select id="fSev"><option value="">All</option></select></label>
+          <label class="field">Component<input id="fComp" placeholder="e.g. safety_supervisor" list="compList"><datalist id="compList"></datalist></label>
+          <label class="field">From<input type="datetime-local" id="fSince" step="1"></label>
+          <label class="field">To<input type="datetime-local" id="fUntil" step="1"></label>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="fApply"><i data-lucide="filter"></i>Apply filters</button>
+          <button class="btn ghost" id="fClear">Clear</button>
+          <label class="row small"><input type="checkbox" id="fLive" checked> Auto-refresh</label>
+          <span class="spacer"></span>
+          <button class="btn" id="exJson"><i data-lucide="file-json"></i>Export JSON</button>
+          <button class="btn" id="exCsv"><i data-lucide="file-spreadsheet"></i>Export CSV</button>
+          <button class="btn" id="exReport"><i data-lucide="file-chart-column"></i>Evaluation report</button>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2><i data-lucide="scroll-text"></i>Events</h2><span class="spacer"></span><span class="small muted" id="lCount"></span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Time</th><th>Source</th><th>Category</th><th>Severity</th><th>Component</th><th>Mission</th><th>Message</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="7"><div class="skeleton" style="height:120px"></div></td></tr></tbody>
+        </table></div>
+      </section>

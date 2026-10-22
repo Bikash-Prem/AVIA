@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drone AI Dashboard</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles/dashboard.css">
+  
+
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+
+  <aside class="sidebar">
+
+    <div>
+      <div class="logo">
+        <div class="logo-icon">
+          <i data-lucide="drone"></i>
+        </div>
+
+        <div>
+          <h2>Drone AI Control</h2>
+          <p>LLM Powered</p>
+        </div>
+      </div>
+
+      <div class="nav-links">
+
+        <a href="dashboard.html" class="nav-item active" style="text-decoration: none; color: inherit;">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </a>
+
+        <a href="command-history.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="history"></i>
+          Command History
+        </a>
+
+        <a href="manual-control.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="joystick"></i>
+          Manual Control
+        </a>
+
+        <a href="map-navigation.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="map"></i>
+          Map & Navigation
+        </a>
+
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" id="settingsToggle">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <i data-lucide="settings"></i>
+              Settings
+            </div>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="nav-submenu" id="settingsSubmenu">
+            <a href="settings-general.html" class="nav-submenu-item">General</a>
+            <a href="settings-drone.html" class="nav-submenu-item">Drone</a>
+            <a href="settings-ai-llm.html" class="nav-submenu-item">AI / LLM</a>
+            <a href="settings-safety.html" class="nav-submenu-item">Safety</a>
+            <a href="settings-communication.html" class="nav-submenu-item">Communication</a>
+            <a href="settings-display.html" class="nav-submenu-item">Display</a>
+            <a href="settings-advanced.html" class="nav-submenu-item">Advanced</a>
+          </div>
+        </div>
+
+        <a href="safety.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="shield-check"></i>
+          Safety
+        </a>
+
+        <a href="about.html" class="nav-item" style="text-decoration: none; color: inherit;">
+          <i data-lucide="info"></i>
+          About
+        </a>
+
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <div class="status-box">
+        <h4>Connection Status</h4>
+
+        <div class="status-line" id="connectionStatusLine" style="display: none;">
+          <span id="connectionDot">●</span>
+          <span id="connectionStatus">Disconnected</span>
+        </div>
+
+        <div class="latency" id="latencyContainer" style="display: none;">
+          <span>Latency</span>
+          <strong id="latency">-- ms</strong>
+        </div>
+
+        <div id="disconnectedMessage" style="color: #ef4444; font-size: 0.9rem;">
+          ⚠ No Drone Connected
+        </div>
+
+        <button class="connect-btn" id="connectDroneBtn" type="button">
+          Connect Drone
+        </button>
+      </div>
+
+      <button class="emergency-btn">
+        ⚠ EMERGENCY STOP
+      </button>
+
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+
+  <main class="main">
+
+    <div class="topbar">
+
+      <div>
+        <h1>Dashboard</h1>
+        <p>Monitor and control your drone using natural language.</p>
+      </div>
+
+      <div class="topbar-icons">
+        <div class="icon-btn">
+          <i data-lucide="sun"></i>
+        </div>
+
+        <div class="icon-btn">
+          <i data-lucide="user"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= STATUS GRID ================= -->
+
+    <div class="status-grid">
+
+      <div id="droneStatusCards">
+        <div class="status-card">
+          <div class="status-card-top">
+            <small>Battery</small>
+            <i data-lucide="battery-medium"></i>
+          </div>
+
+          <div class="status-value" id="batteryText">78%</div>
+
+          <div class="battery-bar">
+            <div class="battery-fill" id="batteryFill"></div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top">
+            <small>Signal</small>
+            <i data-lucide="signal"></i>
+          </div>
+
+          <div class="status-value green" id="signalText">Strong</div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top">
+            <small>Mode</small>
+            <i data-lucide="drone"></i>
+          </div>
+
+          <div class="status-value blue" id="modeText">LLM AUTO</div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top">
+            <small>GPS</small>
+            <i data-lucide="map-pin"></i>
+          </div>
+
+          <div class="status-value red" id="gpsText">Denied</div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top">
+            <small>SLAM</small>
+            <i data-lucide="scan-eye"></i>
+          </div>
+
+          <div class="status-value green" id="slamText">Active</div>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="status-card-top">
+          <small>Time</small>
+          <i data-lucide="clock-3"></i>
+        </div>
+
+        <div class="status-value" id="clock">12:45 PM</div>
+      </div>
+
+    </div>
+
+    <!-- ================= CONTENT GRID ================= -->
+
+    <div class="content-grid">
+
+      <!-- CAMERA -->
+
+      <div class="card" id="cameraCard">
+
+        <div class="card-header">
+          <h3>Live Camera Feed</h3>
+
+          <div class="live-badge">
+            ● LIVE
+          </div>
+        </div>
+
+        <div class="camera-feed">
+          <img
+            id="cameraFeed"
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200"
+            alt="Camera Feed"
+          >
+        </div>
+
+      </div>
+
+      <!-- COMMAND -->
+
+      <div class="card command-box" id="commandCard">
+
+        <h3>Command</h3>
+        <p style="color: var(--muted); margin-top: 6px;">
+          Describe the task in plain text; it becomes a mission for the drone
+        </p>
+
+        <textarea id="commandInput" placeholder="e.g. Take off to 1.5 m, fly a 2 m square, return and land"></textarea>
+
+        <div class="command-actions">
+          <button class="send-btn" id="sendCommand">
+            <i data-lucide="send"></i>
+            Plan Mission
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= LOWER GRID ================= -->
+
+    <div class="lower-grid">
+
+      <!-- INTERPRETED COMMAND -->
+
+      <div class="card">
+
+        <h3>Mission Preview</h3>
+
+        <p style="color: var(--muted); margin-top: 6px;">
+          Gemma 4 plans the mission; review it before sending to the drone
+        </p>
+
+        <div class="mission-meta">
+          <span id="missionState" class="mission-state">No mission</span>
+          <span id="droneLinkState" class="mission-state">Drone link: offline</span>
+        </div>
+
+        <div class="command-list" id="commandList">
+          <div class="command-step">
+            <div class="step-number">i</div>
+            <div>Type a task above, e.g. "Take off, fly a 2 m square, come back and land"</div>
+          </div>
+        </div>
+
+        <div id="vlmObservation" class="vlm-observation" hidden></div>
+
+        <div class="command-buttons">
+          <button class="execute-btn">&#9654; Approve &amp; Send</button>
+          <button class="cancel-btn">&#10005; Cancel</button>
+        </div>
+
+      </div>
+
+      <!-- TELEMETRY -->
+
+      <div class="card" id="telemetryCard">
+
+        <h3>Telemetry</h3>
+
+        <div style="margin-top: 18px;">
+
+          <div class="telemetry-item">
+            <div class="telemetry-left">
+              <i data-lucide="move-up"></i>
+              Altitude
+            </div>
+            <strong id="altitude">1.5 m</strong>
+          </div>
+
+          <div class="telemetry-item">
+            <div class="telemetry-left">
+              <i data-lucide="gauge"></i>
+              Speed
+            </div>
+            <strong id="speed">1.2 m/s</strong>
+          </div>
+
+          <div class="telemetry-item">
+            <div class="telemetry-left">
+              <i data-lucide="route"></i>
+              Distance
+            </div>
+            <strong id="distance">3.6 m</strong>
+          </div>
+
+          <div class="telemetry-item">
+            <div class="telemetry-left">
+              <i data-lucide="compass"></i>
+              Heading
+            </div>
+            <strong id="heading">45° NE</strong>
+          </div>
+
+          <div class="telemetry-item">
+            <div class="telemetry-left">
+              <i data-lucide="thermometer"></i>
+              Temperature
+            </div>
+            <strong id="temperature">42 °C</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- QUICK ACTIONS -->
+
+      <div class="card">
+
+        <h3>Quick Actions</h3>
+
+        <div class="quick-actions">
+
+          <button class="quick-btn">
+            <i data-lucide="move-up" class="green"></i>
+            Takeoff
+          </button>
+
+          <button class="quick-btn">
+            <i data-lucide="move-down" class="red"></i>
+            Land
+          </button>
+
+          <button class="quick-btn">
+            <i data-lucide="pause-circle" class="blue"></i>
+            Hover
+          </button>
+
+          <button class="quick-btn">
+            <i data-lucide="home" style="color: #7c3aed;"></i>
+            Return Home
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script src="scripts/app-core.js"></script><script src="scripts/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "aeris-web",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -c tailwind.config.js -i tools/tailwind/input.css -o styles/tailwind.css --minify"
+  },
+  "devDependencies": { "tailwindcss": "3.4.17" }
+}

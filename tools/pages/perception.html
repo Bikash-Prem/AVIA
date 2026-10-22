@@ -1,0 +1,40 @@
+      <div id="linkBanner" class="banner" hidden></div>
+
+      <div class="grid g-main">
+        <div class="list" style="gap:16px">
+          <section class="card" aria-labelledby="camTitle">
+            <div class="card-head">
+              <h2 id="camTitle"><i data-lucide="camera"></i>Camera</h2>
+              <span id="camSource"></span><span class="spacer"></span><span class="small muted" id="camAge">no frames yet</span>
+            </div>
+            <div class="cam" id="cam">
+              <img id="camImg" alt="Latest camera frame from the vehicle" style="width:100%;height:100%;object-fit:contain;display:none">
+              <div class="empty" id="camEmpty" style="position:absolute;inset:0;display:grid;place-items:center">Waiting for camera frames from the vehicle…</div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="label">Latest observation</div><div class="value" id="pTime">--</div><div class="sub mono" id="pId">--</div></div>
+              <div class="stat"><div class="label">VLM latency</div><div class="value" id="pLat">--</div><div class="sub" id="pModel">--</div></div>
+              <div class="stat"><div class="label">Confidence</div><div class="value" id="pConf">--</div><div class="bar"><span id="pConfBar"></span></div></div>
+              <div class="stat"><div class="label">Boxes in frame</div><div class="value" id="pBoxes">0</div><div class="sub">from the vehicle's detector</div></div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="histTitle">
+            <div class="card-head"><h2 id="histTitle"><i data-lucide="history"></i>Observation history</h2><span class="spacer"></span><span class="small muted">select a row to inspect it</span></div>
+            <div class="table-wrap" style="max-height:340px;overflow:auto">
+              <table><thead><tr><th>Time</th><th>ID</th><th>Summary</th><th>Model</th><th>Latency</th></tr></thead>
+              <tbody id="hist"><tr><td colspan="5" class="empty">No observations yet.</td></tr></tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <div class="list" style="gap:16px">
+          <section class="card" aria-labelledby="vlmTitle">
+            <div class="card-head"><h2 id="vlmTitle"><i data-lucide="scan-eye"></i>VLM scene understanding</h2><span class="spacer"></span><span class="tag warn">Advisory only</span></div>
+            <p id="pSummary" style="margin:0;font-size:14.5px">No observation yet.</p>
+            <h3>Structured output</h3>
+            <pre class="json" id="pJson">{}</pre>
+            <p class="small muted">The VLM never commands the drone. Obstacle stops come from the vehicle's depth sensing and safety supervisor, whatever the VLM says.</p>
+          </section>
+        </div>
+      </div>
